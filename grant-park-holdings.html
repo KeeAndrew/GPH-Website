@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grant Park Holdings</title>
+  <meta name="description" content="Grant Park Holdings — building enduring, essential-services businesses." />
+
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --bg-soft: #101010;
+      --ink: #FFFFFF;
+      --ink-dim: #CFCFCF;
+      --line: #1C1C1C;
+      --max: 1200px;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --gap: 28px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: 24px
+    }
+
+    .blurline {
+      border-top: 1px solid var(--line)
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin: 0 0 10px
+    }
+
+    .section-lead {
+      color: var(--ink-dim);
+      margin: 0 0 28px
+    }
+
+    section {
+      padding: 84px 0
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(140%) blur(6px);
+      background: rgba(10, 10, 10, .7);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: invert(1)
+    }
+
+    .brand strong {
+      font-weight: 600;
+      letter-spacing: .5px
+    }
+
+    nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .cta {
+      padding: .7rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      transition: transform .2s, background .2s, color .2s
+    }
+
+    .cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      transform: translateY(-2px)
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font-size: 1.6rem
+    }
+
+    @media (max-width:900px) {
+      nav ul {
+        display: none
+      }
+
+      .burger {
+        display: block
+      }
+
+      .mobile {
+        display: none;
+        position: absolute;
+        inset-inline: 0;
+        top: 72px;
+        background: rgba(10, 10, 10, .98);
+        border-bottom: 1px solid var(--line)
+      }
+
+      .mobile a {
+        display: block;
+        padding: 16px 24px;
+        border-top: 1px solid var(--line)
+      }
+
+      .mobile .cta {
+        display: inline-block;
+        margin: 16px 24px
+      }
+
+      .mobile.show {
+        display: block
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 108px 0 84px;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(255, 255, 255, .07), transparent 60%),
+        radial-gradient(800px 400px at 80% 10%, rgba(255, 255, 255, .05), transparent 60%), var(--bg);
+      isolation: isolate
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px 300px at 10% 100%, rgba(255, 255, 255, .06), transparent 60%);
+      filter: blur(30px);
+      opacity: .7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: drift 22s linear infinite
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(-10%)
+      }
+
+      50% {
+        transform: translateX(10%) translateY(-2%)
+      }
+
+      to {
+        transform: translateX(-10%)
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: var(--gap);
+      align-items: center
+    }
+
+    @media (max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .75rem;
+      color: var(--ink-dim)
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      margin: 10px 0 18px
+    }
+
+    .lead {
+      color: var(--ink-dim);
+      font-size: clamp(1rem, 1.6vw, 1.15rem)
+    }
+
+    .hero-art {
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow)
+    }
+
+    .hero-art img {
+      width: 72%;
+      max-width: 360px;
+      opacity: .9;
+      filter: invert(1) contrast(1.05)
+    }
+
+    /* Cards / grids */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap)
+    }
+
+    @media (max-width:1000px) {
+      .cards {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media (max-width:650px) {
+      .cards {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, #0E0E0E, #0B0B0B);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform .2s
+    }
+
+    .card:hover {
+      transform: translateY(-3px)
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .5s ease, transform .5s ease
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .band {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      color: var(--ink-dim);
+      font-size: .95rem
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #0E0E0E
+    }
+
+    /* Metrics (animated counters) */
+    .metrics {
+      position: relative;
+      background: radial-gradient(1200px 500px at 50% 0%, rgba(255, 255, 255, .05), transparent 60%)
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--gap)
+    }
+
+    @media (max-width:1000px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (max-width:620px) {
+      .metrics-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .metric {
+      background: linear-gradient(180deg, #0E0E0E, #0B0B0B);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow)
+    }
+
+    .metric .num {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: .02em
+    }
+
+    .metric .label {
+      color: var(--ink-dim)
+    }
+
+    /* Photo tiles */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap)
+    }
+
+    @media (max-width:1000px) {
+      .photo-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media (max-width:650px) {
+      .photo-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .photo {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #0E0E0E
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4/5;
+
+    }
+
+    /* Contact */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap)
+    }
+
+    @media (max-width:900px) {
+      .contact {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .contact form {
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      padding: 20px
+    }
+
+    label {
+      display: block;
+      font-size: .9rem;
+      color: var(--ink-dim);
+      margin: 10px 0 6px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0E0E0E;
+      color: var(--ink)
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    button[type="submit"] {
+      margin-top: 12px
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 64px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-dim)
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 18px
+    }
+
+    @media (max-width:650px) {
+      .foot {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .foot img {
+      width: 46px;
+      height: 46px;
+      filter: invert(1)
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 8px
+    }
+
+    .legal {
+      font-size: .85rem;
+      color: #9A9A9A;
+      margin-top: 8px
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand" aria-label="Grant Park Holdings home">
+        <img src="assets/gph-logo.png" alt="Grant Park Holdings logo">
+        <strong>Grant Park Holdings</strong>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#strategy">Strategy</a></li>
+          <li><a href="#areas">Areas of Interest</a></li>
+          <li><a href="#partnerships">Partnerships</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#contact" class="cta">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+    <div class="mobile" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#areas">Areas of Interest</a>
+      <a href="#partnerships">Partnerships</a>
+      <a href="#news">News</a>
+      <a href="#careers">Careers</a>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="kicker">Grant Park Holdings</div>
+        <h1>Building Strong Businesses & Strong Relationships</h1>
+        <p class="lead">We build and acquire exceptional small businesses and alternative assets—collaborating with
+          owners, their families, and communities to preserve, protect, and grow their legacies.</p>
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap">
+          <a class="cta" href="#strategy">Our Strategy</a>
+          <a class="cta" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <img src="assets/gph-mark.png" alt="GPH mark">
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section class="metrics" id="metrics">
+    <div class="wrap">
+      <h2 class="section-title">By the Numbers</h2>
+      <p class="section-lead">Operator-led growth across essential services.</p>
+      <div class="metrics-grid">
+        <div class="metric reveal">
+          <div class="num" data-counter data-target="10000" data-suffix="+" data-duration="1600">0</div>
+          <div class="label">X Number</div>
+        </div>
+        <div class="metric reveal">
+          <div class="num" data-counter data-target="2500" data-duration="1400">0</div>
+          <div class="label">X Number</div>
+        </div>
+        <div class="metric reveal">
+          <div class="num" data-counter data-target="45" data-duration="1200">0</div>
+          <div class="label">X Number</div>
+        </div>
+        <div class="metric reveal">
+          <div class="num" data-counter data-target="12" data-duration="1200">0</div>
+          <div class="label">X Number</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about">
+    <div class="wrap">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-lead">Example text</p>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Who We Are</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>What We Do</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>How We Partner</h3>
+          <p>Example text</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="blurline"></div>
+
+  <!-- GPH Strategy -->
+  <section id="strategy">
+    <div class="wrap">
+      <h2 class="section-title">GPH Strategy</h2>
+      <p class="section-lead">At GPH, we build and acquire profitable small businesses across verticals to ensure their
+        stability and growth in their communities by fostering strong/win-win partnerships, pursuing operational
+        excellence, and delivering exceptional customer experiences.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Partnership Focus</h3>
+          <p>We form long-term partnerships with talented &amp; motivated founders, entrepreneurs, managers, and
+            investors to achieve common goals.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Creative Solutions</h3>
+          <p>Our thoughtful and flexible approach allows us to develop creative solutions that meet the financing and
+            operational needs of our businesses and customers in an increasingly complex global marketplace.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Proprietary Sourcing</h3>
+          <p>Over 70% of GPH investments are sourced through direct relationships with business owners and management
+            teams.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Value-Add Approach</h3>
+          <p>We apply our team’s deep industry experience and valued relationships to add and create value to businesses
+            and assets and their management teams.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="blurline"></div>
+
+  <!-- Areas of Interest (PNG photos) -->
+  <section id="areas">
+    <div class="wrap">
+      <h2 class="section-title">Areas of Interest</h2>
+      <p class="section-lead">Example text</p>
+      <div class="photo-grid">
+        <figure class="photo reveal">
+          <img src="assets/photos/door.png" alt="Example area photo — doorway with ivy" loading="lazy"
+            decoding="async" />
+          <figcaption style="display:none">Example text</figcaption>
+        </figure>
+        <figure class="photo reveal">
+          <img src="assets/photos/arches.png" alt="Example area photo — white arches and statues" loading="lazy"
+            decoding="async" />
+          <figcaption style="display:none">Example text</figcaption>
+        </figure>
+        <figure class="photo reveal">
+          <img src="assets/photos/rose-arch.png" alt="Example area photo — rose garden tunnel" loading="lazy"
+            decoding="async" />
+          <figcaption style="display:none">Example text</figcaption>
+        </figure>
+      </div>
+      <div class="cards" style="margin-top:28px">
+        <article class="card reveal">
+          <h3>Example Heading</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>Example Heading</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>Example Heading</h3>
+          <p>Example text</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="blurline"></div>
+
+  <!-- Partnerships -->
+  <section id="partnerships">
+    <div class="wrap">
+      <h2 class="section-title">Partnerships</h2>
+      <p class="section-lead">Example text</p>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Founder-Led</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>Operator-Centric</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>Community-Minded</h3>
+          <p>Example text</p>
+        </article>
+      </div>
+      <div style="margin-top:20px"><a href="#contact" class="cta">Partner With Us</a></div>
+    </div>
+  </section>
+
+  <div class="blurline"></div>
+
+  <!-- News (placeholder copy) -->
+  <section id="news">
+    <div class="wrap">
+      <h2 class="section-title">News &amp; Insights</h2>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Example Headline</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>Example Headline</h3>
+          <p>Example text</p>
+        </article>
+        <article class="card reveal">
+          <h3>Example Headline</h3>
+          <p>Example text</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers -->
+  <section id="careers">
+    <div class="wrap">
+      <div class="card reveal" style="display:flex; align-items:center; justify-content:space-between; gap:18px">
+        <div>
+          <h2 class="section-title" style="margin:0">Careers</h2>
+          <p class="section-lead" style="margin:6px 0 0">Example text</p>
+        </div>
+        <a class="cta" href="#contact">Explore Opportunities</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="blurline"></div>
+
+  <!-- Contact (restored from earlier version) -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <p class="section-lead">Founders, operators, and intermediaries—let’s talk.</p>
+        <!-- TIP: switch mailto to a real form handler when you deploy -->
+        <form action="mailto:info@yourdomain.com" method="post" enctype="text/plain" class="reveal">
+          <label for="name">Name</label>
+          <input id="name" name="Name" required />
+          <label for="email">Email</label>
+          <input id="email" type="email" name="Email" required />
+          <label for="msg">Message</label>
+          <textarea id="msg" name="Message"
+            placeholder="Tell us about your business, thesis, or opportunity…"></textarea>
+          <button class="cta" type="submit">Send Message</button>
+        </form>
+      </div>
+      <div>
+        <div class="card reveal" style="min-height:auto">
+          <h3>Office</h3>
+          <p>Grant Park Holdings<br>123 Example Street<br>New York City, NY</p>
+          <p><a href="tel:+1-555-555-5555">+1 (111)-111-1111</a><br>
+            <a href="mailto:info@yourdomain.com">info@yourdomain.com</a>
+          </p>
+        </div>
+        <div style="height:12px"></div>
+        <div class="card reveal" style="min-height:auto">
+          <h3>Investor &amp; Media</h3>
+          <p><a href="mailto:media@yourdomain.com">media@yourdomain.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap foot">
+      <img src="assets/gph-mark.png" alt="GPH mark">
+      <div>
+        <div class="links">
+          <a href="#about">About</a>
+          <a href="#strategy">Strategy</a>
+          <a href="#areas">Areas</a>
+          <a href="#partnerships">Partnerships</a>
+          <a href="#news">News</a>
+          <a href="#careers">Careers</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="legal">© <span id="y"></span> Grant Park Holdings. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS: mobile menu, reveal-on-scroll, counters, year -->
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const burger = document.querySelector('.burger');
+    const mobile = document.getElementById('mobileMenu');
+    burger?.addEventListener('click', () => {
+      const open = mobile.classList.toggle('show');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    Array.from(mobile.querySelectorAll('a')).forEach(a => a.addEventListener('click', () => mobile.classList.remove('show')));
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); revObs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revObs.observe(el));
+
+    // Count-up numbers
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const formatNum = n => n.toLocaleString(undefined);
+    const animateCount = (el) => {
+      const target = +el.dataset.target;
+      const duration = +(el.dataset.duration || 1500);
+      const suffix = el.dataset.suffix || '';
+      if (reduce) { el.textContent = formatNum(target) + suffix; return; }
+      const start = performance.now();
+      const step = (t) => {
+        const p = Math.min((t - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = formatNum(Math.round(eased * target)) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const counterEls = document.querySelectorAll('[data-counter]');
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); counterObs.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    counterEls.forEach(el => counterObs.observe(el));
+  </script>
+</body>
+
+</html>
